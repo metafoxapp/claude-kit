@@ -26,7 +26,7 @@ claude plugin install yn-qc@yn-tools
 
 - Quyền đọc repo này trên GitHub.
 - `yn-qc` cần `python3` và thư viện `openpyxl` (`python3 -m pip install openpyxl`) cho các skill dựng checklist.
-- `yn-core` chỉ cần `bash` và `git`.
+- `yn-core` chỉ cần `bash` và `git`; `chat-*` cần thêm `curl` và một webhook cá nhân.
 
 ### Cập nhật
 
@@ -50,7 +50,7 @@ GitHub tự chuyển hướng tên cũ `claude-tools` sang tên mới, nên máy
 
 | Plugin | Role | Version | Nội dung |
 |---|---|---|---|
-| [`yn-core`](plugins/yn-core/README.md) | dùng chung | 0.1.1 | `queue-*`: hàng đợi task cục bộ, tự phân nhóm, tự implement |
+| [`yn-core`](plugins/yn-core/README.md) | dùng chung | 0.2.0 | `queue-*`: hàng đợi task cục bộ, tự phân nhóm, tự implement. `chat-*`: gửi tin vào channel chat của project |
 | [`yn-qc`](plugins/yn-qc/README.md) | qc | 0.3.0 | Vòng đời QC từ requirement tới quyết định release, checklist + RTM bằng Excel |
 | [`yn-dev`](plugins/yn-dev/README.md) | dev | 0.1.0 | `app-release-run`: chuẩn bị release cho một add-on app |
 
@@ -65,6 +65,8 @@ Các role `pm`, `design`, `ops` đã có trong quy ước nhưng chưa có plugi
 | `/yn-core:queue-triage` | Phân nhóm task, chuyển sang `ready` |
 | `/yn-core:queue-run` | Làm các task `ready`: theo nhóm, song song mỗi nhóm một worktree, hoặc autorun |
 | `/yn-core:queue-status` | Số task theo trạng thái và theo nhóm |
+| `/yn-core:chat-init` | Ghi channel chat của bạn cho project (thiết lập cá nhân, không commit) |
+| `/yn-core:chat-add` | Gửi một tin vào channel chat đã cấu hình cho project hoặc cho phiên |
 
 Kèm agent `queue-worker` và một Stop hook cho chế độ autorun.
 

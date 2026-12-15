@@ -1,7 +1,7 @@
 {
   "name": "yn-core",
-  "version": "0.1.1",
-  "description": "YN core toolkit: local task queue (queue-add, queue-triage, queue-run, queue-status, queue-init).",
+  "version": "0.2.0",
+  "description": "YN core toolkit: local task queue (queue-add, queue-triage, queue-run, queue-status, queue-init) and project chat (chat-init, chat-add).",
   "author": {
     "name": "metafoxapp"
   },

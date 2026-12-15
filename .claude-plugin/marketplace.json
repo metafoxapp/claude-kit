@@ -9,10 +9,10 @@
     {
       "name": "yn-core",
       "displayName": "YN · Core",
-      "description": "Cross-role foundations. queue-*: a local, file-based task queue that triages tasks into groups and implements them (in-session, in parallel worktrees, or headless).",
+      "description": "Cross-role foundations. queue-*: a local, file-based task queue that triages tasks into groups and implements them (in-session, in parallel worktrees, or headless). chat-*: post to the chat channel of the project.",
       "category": "productivity",
-      "tags": ["yn", "role:core", "queue", "workflow"],
-      "version": "0.1.1",
+      "tags": ["yn", "role:core", "queue", "workflow", "chat"],
+      "version": "0.2.0",
       "source": "./plugins/yn-core"
     },
     {
