@@ -1,0 +1,10 @@
+{
+  "name": "yn-dev",
+  "version": "0.1.0",
+  "description": "YN developer toolkit: app-release-run prepares the release of a YouNet add-on app for MetaFox (QC closure, version and ranges, bundle, screenshots, release note, hand-over).",
+  "author": {
+    "name": "metafoxapp"
+  },
+  "homepage": "https://github.com/metafoxapp/phpfox-claude-kit",
+  "repository": "https://github.com/metafoxapp/phpfox-claude-kit"
+}

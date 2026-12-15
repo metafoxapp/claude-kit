@@ -23,6 +23,15 @@
       "tags": ["yn", "role:qc", "qc", "testing", "checklist"],
       "version": "0.3.0",
       "source": "./plugins/yn-qc"
+    },
+    {
+      "name": "yn-dev",
+      "displayName": "YN · Dev",
+      "description": "Developer toolkit. app-release-run: prepare the release of a YouNet add-on app for MetaFox (QC closure, version and ranges, bundle zip, screenshots, release note, hand-over). It never publishes.",
+      "category": "productivity",
+      "tags": ["yn", "role:dev", "release"],
+      "version": "0.1.0",
+      "source": "./plugins/yn-dev"
     }
   ]
 }

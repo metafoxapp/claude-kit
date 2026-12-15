@@ -52,8 +52,9 @@ GitHub tự chuyển hướng tên cũ `claude-tools` sang tên mới, nên máy
 |---|---|---|---|
 | [`yn-core`](plugins/yn-core/README.md) | dùng chung | 0.1.1 | `queue-*`: hàng đợi task cục bộ, tự phân nhóm, tự implement |
 | [`yn-qc`](plugins/yn-qc/README.md) | qc | 0.3.0 | Vòng đời QC từ requirement tới quyết định release, checklist + RTM bằng Excel |
+| [`yn-dev`](plugins/yn-dev/README.md) | dev | 0.1.0 | `app-release-run`: chuẩn bị release cho một add-on app |
 
-Các role `dev`, `pm`, `design`, `ops` đã có trong quy ước nhưng chưa có plugin.
+Các role `pm`, `design`, `ops` đã có trong quy ước nhưng chưa có plugin.
 
 ### `yn-core`
 
@@ -81,6 +82,14 @@ Kèm agent `queue-worker` và một Stop hook cho chế độ autorun.
 | `/yn-qc:release-review` | Kết luận GO / GO WITH RISK / NO-GO, danh sách regression |
 
 Quy trình tám bước và cách dùng checklist: [README của `yn-qc`](plugins/yn-qc/README.md) và [hướng dẫn checklist](plugins/yn-qc/docs/checklist-guide.md).
+
+### `yn-dev`
+
+| Lệnh | Việc |
+|---|---|
+| `/yn-dev:app-release-run` | Chuẩn bị release cho một add-on app: chốt QC, version, đóng gói, ảnh chụp, release note, bàn giao. Không tự publish |
+
+Chi tiết: [README của `yn-dev`](plugins/yn-dev/README.md).
 
 ## Cấu trúc repo
 
