@@ -1,0 +1,10 @@
+{
+  "name": "core",
+  "version": "0.3.0",
+  "description": "YN core toolkit: local task queue (queue-add, queue-triage, queue-run, queue-status, queue-init) and project chat (chat-init, chat-add).",
+  "author": {
+    "name": "metafoxapp"
+  },
+  "homepage": "https://github.com/metafoxapp/claude-kit",
+  "repository": "https://github.com/metafoxapp/claude-kit"
+}

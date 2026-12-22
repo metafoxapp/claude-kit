@@ -1,4 +1,4 @@
-"""Neutral sample data for the yn-qc checklist builder tests (ShopLite)."""
+"""Neutral sample data for the qc checklist builder tests (ShopLite)."""
 
 PROJECT = dict(
     name="ShopLite",

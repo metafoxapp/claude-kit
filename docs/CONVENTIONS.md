@@ -1,15 +1,20 @@
-# Quy ước của repo phpfox-claude-kit
+# Quy ước của repo claude-kit
 
 Mọi quy ước dưới đây được `scripts/validate.sh` kiểm tra tự động (chạy trong CI). Sửa quy ước thì sửa cả script.
 
 ## 1. Cấu trúc
 
 - **Marketplace:** `yn-tools` (`.claude-plugin/marketplace.json`).
-- **Plugin theo role:** một plugin cho mỗi role, đặt tại `plugins/yn-<role>/`.
+- **Ba loại plugin**, mỗi loại một chỗ:
+  - `plugins/core/`: nền dùng chung cho mọi role và mọi product.
+  - `plugins/roles/<role>/`: quy trình của một role. Không nhắc tới product nào, để dùng lại được ở mọi dự án.
+  - `plugins/products/<product>/`: kiến thức của một product line (quy ước code, môi trường, luồng release, thuật ngữ), mọi role cùng dùng.
+- **Không tạo plugin role × product.** Skill của role lấy phần riêng của product từ `.yn/` của project hoặc từ plugin product.
+- Thứ chỉ đúng cho một khách hàng hay một repo thì nằm ở `.claude/skills/` của repo đó, không vào kit.
 - **Skill theo công việc:** bên trong plugin, mỗi skill là `skills/<tool>-<verb>/SKILL.md`.
 
 ```
-plugins/yn-<role>/
+plugins/core/  |  plugins/roles/<role>/  |  plugins/products/<product>/
   .claude-plugin/plugin.json
   skills/<tool>-<verb>/SKILL.md
   agents/<tên>.md            # tùy chọn
@@ -23,15 +28,21 @@ plugins/yn-<role>/
 
 | Thành phần | Quy tắc | Ví dụ |
 |---|---|---|
-| Plugin | `yn-<role>`, role thuộc danh sách bên dưới | `yn-core`, `yn-qc` |
+| Plugin | `core`, `<role>` hoặc `<product>` thuộc danh sách bên dưới, không tiền tố | `core`, `qc`, `phpfox` |
 | Skill | `<tool>-<verb>`, chữ thường, gạch ngang | `queue-add`, `checklist-gen` |
-| Lệnh gọi | `/yn-<role>:<tool>-<verb>` | `/yn-qc:checklist-gen` |
+| Lệnh gọi | `/<plugin>:<tool>-<verb>` | `/qc:checklist-gen` |
 | Agent | tên ngắn, trùng tên file | `queue-worker` |
 | Dữ liệu trong project | `.yn/<tool>/` | `.yn/queue/` |
 | Biến môi trường | `YN_<TOOL>_*` | `YN_QUEUE_DIR` |
 
 **Role** (chọn theo người dùng chính; từ hai vai trò trở lên dùng thì vào `core`):
-`core`, `dev`, `qc`, `pm`, `design`, `ops`. Thêm role mới = sửa `ROLES` trong `scripts/validate.sh` và tài liệu này.
+`dev`, `qc`, `lead`, `pm`, `ui`, `ops`. Tester dùng `qc`. Thêm role mới = sửa `ROLES` trong `scripts/validate.sh` và tài liệu này.
+
+**Product:** `phpfox`, `voiceshare`, `phpfox-clients`. Thêm product mới = sửa `PRODUCTS` trong `scripts/validate.sh` và tài liệu này.
+
+Tên plugin ngắn nên dễ trùng plugin của marketplace khác (lệnh `/<plugin>:` dùng chung một không gian tên). Trước khi thêm tên mới, kiểm tra nó chưa có trong các marketplace team đang dùng; vì lý do này role thiết kế là `ui`, không phải `design`.
+
+Tên marketplace `yn-tools`, thư mục dữ liệu `.yn/` và biến môi trường `YN_*` giữ tiền tố: không ai phải gõ chúng, và đổi sẽ làm hỏng cấu hình đang có trong các project.
 
 **Động từ chuẩn** (cuối tên skill): `init`, `add`, `triage`, `run`, `status`, `list`, `review`, `gen`, `fix`, `report`, `import`.
 
@@ -61,5 +72,6 @@ Tool là **danh từ** mô tả thứ nó quản lý. Không ghi version hay ng�
 ## 6. Phát hành
 
 1. Sửa code, cập nhật `CHANGELOG.md`, tăng version ở cả hai file.
+   Đổi tên hoặc bỏ một plugin thì thêm tên cũ vào map `renames` trong `marketplace.json` (tên mới, hoặc `null` nếu bỏ) để máy đã cài tự chuyển. Map này chỉ thêm, không sửa dòng cũ.
 2. `bash scripts/validate.sh && bash tests/run.sh`.
 3. PR vào `main`, CI phải xanh.

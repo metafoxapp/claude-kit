@@ -4,7 +4,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-ROLES="core|dev|qc|pm|design|ops"
+ROLES="dev|qc|lead|pm|ui|ops"
+PRODUCTS="phpfox|voiceshare|phpfox-clients"
 VERBS="init|add|triage|run|status|list|review|gen|fix|report|import"
 errors=0
 err() { echo "ERROR: $*" >&2; errors=$((errors + 1)); }
@@ -28,11 +29,14 @@ fm_get() { # <file> <key>
 listed=""
 for name in $(jq -r '.plugins[].name' "$mp"); do
   listed="$listed $name"
-  echo "$name" | grep -Eq "^yn-($ROLES)$" || err "plugin '$name': must match ^yn-($ROLES)\$"
+  if [ "$name" = "core" ]; then want="plugins/core"
+  elif echo "$name" | grep -Eq "^($ROLES)$"; then want="plugins/roles/$name"
+  elif echo "$name" | grep -Eq "^($PRODUCTS)$"; then want="plugins/products/$name"
+  else err "plugin '$name': must be 'core', a role ($ROLES) or a product ($PRODUCTS)"; want=""; fi
   src=$(jq -r --arg n "$name" '.plugins[] | select(.name==$n) | .source' "$mp")
   dir="${src#./}"
   [ -d "$dir" ] || { err "plugin '$name': source dir '$dir' not found"; continue; }
-  [ "$dir" = "plugins/$name" ] || err "plugin '$name': source must be ./plugins/$name (got $src)"
+  [ -z "$want" ] || [ "$dir" = "$want" ] || err "plugin '$name': source must be ./$want (got $src)"
 
   pj="$dir/.claude-plugin/plugin.json"
   if [ ! -f "$pj" ]; then err "$name: missing $pj"; else
@@ -70,9 +74,20 @@ for name in $(jq -r '.plugins[].name' "$mp"); do
   done
 done
 
-for pdir in plugins/*/; do
+for pdir in plugins/*/ plugins/roles/*/ plugins/products/*/; do
+  [ -d "$pdir" ] || continue
   p=$(basename "$pdir")
-  case " $listed " in *" $p "*) ;; *) err "plugins/$p is not listed in $mp" ;; esac
+  case "${pdir%/}" in
+    plugins/roles|plugins/products) continue ;;
+    plugins/core|plugins/roles/*|plugins/products/*) ;;
+    *) err "${pdir%/}: plugins live in plugins/core, plugins/roles/<role> or plugins/products/<product>"; continue ;;
+  esac
+  case " $listed " in *" $p "*) ;; *) err "${pdir%/} is not listed in $mp" ;; esac
+done
+
+# A renamed plugin keeps its old name in the renames map, so existing installs migrate.
+for old in $(jq -r '(.renames // {}) | to_entries[] | select(.value != null) | .value' "$mp"); do
+  case " $listed " in *" $old "*) ;; *) err "$mp: renames points to '$old', which is not a listed plugin" ;; esac
 done
 
 if [ "$errors" -gt 0 ]; then echo "validate: $errors error(s)" >&2; exit 1; fi

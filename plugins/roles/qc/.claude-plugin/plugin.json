@@ -1,0 +1,10 @@
+{
+  "name": "qc",
+  "version": "0.4.0",
+  "description": "YN QC toolkit: a copilot that routes the QC life cycle, requirement review, release go/no-go, QC checklist + RTM (Excel), open questions, Jira tickets, UI-only retest rounds, test-run summaries.",
+  "author": {
+    "name": "metafoxapp"
+  },
+  "homepage": "https://github.com/metafoxapp/claude-kit",
+  "repository": "https://github.com/metafoxapp/claude-kit"
+}

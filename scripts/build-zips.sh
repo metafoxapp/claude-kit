@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 # Packs each skill of a plugin into dist/<plugin>/<skill>.zip for upload to claude.ai.
-# Usage: bash scripts/build-zips.sh [plugin=yn-qc]
+# Usage: bash scripts/build-zips.sh [plugin=qc]   (plugin name, e.g. core, qc, phpfox)
 # Each zip has a root folder <skill>/ with SKILL.md, plus scripts/, templates/ and docs/
 # when the SKILL.md references them via ../../. Writes only under dist/.
 set -euo pipefail
 command -v zip >/dev/null || { echo "zip not found" >&2; exit 1; }
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PLUGIN_NAME="${1:-yn-qc}"
-PDIR="$ROOT/plugins/$PLUGIN_NAME"
-[ -d "$PDIR/skills" ] || { echo "no skills in $PDIR" >&2; exit 1; }
+PLUGIN_NAME="${1:-qc}"
+PDIR=""
+for d in "$ROOT/plugins/$PLUGIN_NAME" "$ROOT/plugins/roles/$PLUGIN_NAME" "$ROOT/plugins/products/$PLUGIN_NAME"; do
+  [ -d "$d/skills" ] && { PDIR="$d"; break; }
+done
+[ -n "$PDIR" ] || { echo "no plugin '$PLUGIN_NAME' with skills under $ROOT/plugins" >&2; exit 1; }
 DIST="$ROOT/dist/$PLUGIN_NAME"
 rm -rf "$DIST"; mkdir -p "$DIST"
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/build-zips.XXXXXX")"

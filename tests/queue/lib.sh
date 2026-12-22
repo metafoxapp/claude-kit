@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tiny test helpers. Source from test files.
-PLUGIN="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../plugins/yn-core" && pwd)"
+PLUGIN="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../plugins/core" && pwd)"
 Q="$PLUGIN/scripts/queue"
 HOOK="$PLUGIN/hooks/queue-stop.sh"
 FAILS=0
