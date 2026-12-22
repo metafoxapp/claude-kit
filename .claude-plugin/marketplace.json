@@ -1,37 +1,42 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "yn-tools",
-  "description": "YN Claude Code toolkit. Plugins are grouped by role: yn-core, yn-dev, yn-qc, yn-pm, yn-design, yn-ops.",
+  "description": "YN Claude Code toolkit. One plugin for shared foundations (core), one per role (dev, qc, lead, pm, ui, ops) and one per product line (phpfox, voiceshare, phpfox-clients).",
   "owner": {
     "name": "metafoxapp"
   },
   "plugins": [
     {
-      "name": "yn-core",
+      "name": "core",
       "displayName": "YN · Core",
       "description": "Cross-role foundations. queue-*: a local, file-based task queue that triages tasks into groups and implements them (in-session, in parallel worktrees, or headless). chat-*: post to the chat channel of the project.",
       "category": "productivity",
       "tags": ["yn", "role:core", "queue", "workflow", "chat"],
-      "version": "0.2.0",
-      "source": "./plugins/yn-core"
+      "version": "0.3.0",
+      "source": "./plugins/core"
     },
     {
-      "name": "yn-qc",
+      "name": "qc",
       "displayName": "YN · QC",
       "description": "QC toolkit. copilot-run (entry point that routes to the others), requirement-review, release-review (go/no-go), checklist-gen/import (Excel checklist + RTM + open questions), ticket-review (Jira), retest-run (UI-only Playwright), testrun-report.",
       "category": "productivity",
       "tags": ["yn", "role:qc", "qc", "testing", "checklist"],
-      "version": "0.3.0",
-      "source": "./plugins/yn-qc"
+      "version": "0.4.0",
+      "source": "./plugins/roles/qc"
     },
     {
-      "name": "yn-dev",
-      "displayName": "YN · Dev",
-      "description": "Developer toolkit. app-release-run: prepare the release of a YouNet add-on app for MetaFox (QC closure, version and ranges, bundle zip, screenshots, release note, hand-over). It never publishes.",
+      "name": "phpfox",
+      "displayName": "YN · phpFox",
+      "description": "phpFox / MetaFox product toolkit, for every role. app-release-run: prepare the release of a YouNet add-on app for MetaFox (QC closure, version and ranges, bundle zip, screenshots, release note, hand-over). It never publishes.",
       "category": "productivity",
-      "tags": ["yn", "role:dev", "release"],
-      "version": "0.1.0",
-      "source": "./plugins/yn-dev"
+      "tags": ["yn", "product:phpfox", "release"],
+      "version": "0.2.0",
+      "source": "./plugins/products/phpfox"
     }
-  ]
+  ],
+  "renames": {
+    "yn-core": "core",
+    "yn-qc": "qc",
+    "yn-dev": "phpfox"
+  }
 }

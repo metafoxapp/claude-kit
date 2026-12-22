@@ -1,0 +1,10 @@
+{
+  "name": "phpfox",
+  "version": "0.2.0",
+  "description": "phpFox / MetaFox product toolkit, shared by every role. app-release-run prepares the release of a YouNet add-on app for MetaFox (QC closure, version and ranges, bundle, screenshots, release note, hand-over).",
+  "author": {
+    "name": "metafoxapp"
+  },
+  "homepage": "https://github.com/metafoxapp/claude-kit",
+  "repository": "https://github.com/metafoxapp/claude-kit"
+}

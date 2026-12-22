@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # chat init/send: a channel is required, each user sets it (session or local file), nothing is committed.
 set -u
-PLUGIN="$(cd "$(dirname "$0")/../../plugins/yn-core" && pwd)"
+PLUGIN="$(cd "$(dirname "$0")/../../plugins/core" && pwd)"
 C="$PLUGIN/scripts/chat"
 FAILS=0
 pass() { echo "  ok   $*"; }

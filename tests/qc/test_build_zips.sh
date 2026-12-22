@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # build-zips.sh packs each skill into a self-contained zip for claude.ai.
 source "$(dirname "$0")/lib.sh"
-REPO="$(cd "$PLUGIN/../.." && pwd)"
+REPO="$(cd "$PLUGIN/../../.." && pwd)"
 OUT="$(tmpdir)"
 cp -r "$REPO/scripts" "$REPO/plugins" "$OUT/" 2>/dev/null
 mkdir -p "$OUT/.claude-plugin"
-cd "$OUT" && bash scripts/build-zips.sh yn-qc >/dev/null 2>&1
+cd "$OUT" && bash scripts/build-zips.sh qc >/dev/null 2>&1
 rc=$?
 assert_eq 0 "$rc" "build-zips exits 0"
-D="$OUT/dist/yn-qc"
+D="$OUT/dist/qc"
 assert_eq 8 "$(ls "$D"/*.zip 2>/dev/null | wc -l | tr -d ' ')" "8 zips"
 for s in copilot-run requirement-review release-review checklist-gen checklist-import ticket-review retest-run testrun-report; do
   assert_contains "$(unzip -l "$D/$s.zip" 2>/dev/null)" "$s/SKILL.md" "$s zip has SKILL.md"
@@ -34,7 +34,7 @@ for s in copilot-run requirement-review release-review checklist-gen checklist-i
   keys=$(printf '%s\n' "$md" | awk 'NR == 1 { next } $0 == "---" { exit } /^[A-Za-z][A-Za-z0-9_-]*:/ { sub(/:.*/, ""); print }' | sort -u)
   badkeys=$(printf '%s\n' "$keys" | grep -vxE 'name|description|license|allowed-tools|metadata|compatibility')
   assert_eq "" "$badkeys" "$s zip frontmatter has only claude.ai keys"
-  assert_eq 0 "$(printf '%s\n' "$md" | grep -c '/yn-qc:')" "$s zip SKILL.md has no /yn-qc: references"
+  assert_eq 0 "$(printf '%s\n' "$md" | grep -c '/qc:')" "$s zip SKILL.md has no /qc: references"
 done
 assert_contains "$(unzip -p "$D/checklist-import.zip" checklist-import/SKILL.md)" "the checklist-gen skill" "sibling reference rewritten in words"
 rm -rf "$OUT" "$X"

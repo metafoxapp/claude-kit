@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Tiny test helpers for yn-qc. Source from test files.
-PLUGIN="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../plugins/yn-qc" 2>/dev/null && pwd)"
-[ -n "$PLUGIN" ] || PLUGIN="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/plugins/yn-qc"
+# Tiny test helpers for qc. Source from test files.
+PLUGIN="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../plugins/roles/qc" 2>/dev/null && pwd)"
+[ -n "$PLUGIN" ] || PLUGIN="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/plugins/roles/qc"
 CK="$PLUGIN/scripts/checklist"
 FAILS=0
 
@@ -13,4 +13,4 @@ assert_eq() { # <expected> <actual> <msg>
 assert_contains() { # <haystack> <needle> <msg>
   case "$1" in *"$2"*) pass "$3" ;; *) fail "$3 (missing '$2')" ;; esac
 }
-tmpdir() { mktemp -d "${TMPDIR:-/tmp}/yn-qc-test.XXXXXX"; }
+tmpdir() { mktemp -d "${TMPDIR:-/tmp}/qc-test.XXXXXX"; }
